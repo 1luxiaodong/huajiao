@@ -1,0 +1,733 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapo Tofu - 椒香汉源</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding-top: 70px;
+            background-color: #f9f9f9;
+        }
+        .navbar {
+            background: #8B0000;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        .nav-menu li {
+            margin-left: 20px;
+        }
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        .nav-menu li a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .nav-menu li a.active {
+            background: rgba(255,255,255,0.2);
+        }
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 0 auto 20px;
+            padding: 0 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        .breadcrumb a {
+            color: #8B0000;
+            text-decoration: none;
+        }
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('首页图片/麻婆豆腐.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 200px; /* 调整为更窄的高度 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-header h1 {
+            font-size: 36px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            padding: 0 20px;
+        }
+        .page-header p {
+            font-size: 16px;
+            max-width: 600px;
+            margin: 10px auto 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+        }
+        .content-section {
+            padding: 20px 20px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #8B0000;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #8B0000;
+            margin: 15px auto;
+        }
+        
+        /* 菜品介绍 */
+        .dish-intro {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        .dish-image {
+            flex: 1;
+            text-align: center;
+        }
+        .dish-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .dish-info {
+            flex: 1;
+        }
+        .dish-info h2 {
+            color: #8B0000;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .dish-info p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .dish-meta {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .meta-item {
+            text-align: center;
+            padding: 10px;
+            flex: 1;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        .meta-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #8B0000;
+        }
+        .meta-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* 制作步骤 */
+        .steps-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .step-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .step-number {
+            background: #8B0000;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .step-content {
+            flex: 1;
+        }
+        .step-content h3 {
+            color: #8B0000;
+            margin-bottom: 10px;
+        }
+        .step-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+        .step-image {
+            width: 150px;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .step-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 食材准备 */
+        .ingredients-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        .ingredients-content {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        .ingredients-list {
+            flex: 1;
+        }
+        .ingredient-category {
+            margin-bottom: 25px;
+        }
+        .ingredient-category h3 {
+            color: #8B0000;
+            margin-bottom: 15px;
+            font-size: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        .ingredient-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 5px 0;
+        }
+        .ingredient-name {
+            color: #333;
+        }
+        .ingredient-amount {
+            color: #8B0000;
+            font-weight: bold;
+        }
+        .ingredients-image {
+            flex: 1;
+            text-align: center;
+        }
+        .ingredients-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* 菜品点评 */
+        .review-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        .review-content {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        .review-text {
+            flex: 1;
+        }
+        .review-text p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .review-features {
+            flex: 1;
+        }
+        .feature-item {
+            margin-bottom: 20px;
+        }
+        .feature-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .feature-name span {
+            color: #333;
+            font-weight: bold;
+        }
+        .feature-bar {
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .feature-fill {
+            height: 100%;
+            background: #8B0000;
+            border-radius: 4px;
+        }
+        
+        /* 汉源花椒作用 */
+        .hanyuan-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        .hanyuan-content {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+            align-items: center;
+        }
+        .hanyuan-text {
+            flex: 1;
+        }
+        .hanyuan-text p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .hanyuan-points {
+            margin-top: 20px;
+        }
+        .hanyuan-point {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .hanyuan-point-icon {
+            color: #8B0000;
+            font-size: 20px;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        .hanyuan-point-text h4 {
+            color: #8B0000;
+            margin-bottom: 5px;
+        }
+        .hanyuan-point-text p {
+            color: #666;
+            margin-bottom: 0;
+        }
+        .hanyuan-image {
+            flex: 1;
+            text-align: center;
+        }
+        .hanyuan-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .back-link {
+            display: inline-block;
+            background: #8B0000;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 30px;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            background: #A52A2A;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            .nav-menu {
+                margin-top: 15px;
+            }
+            .nav-menu li {
+                margin-left: 10px;
+                margin-right: 10px;
+            }
+            .page-header {
+                height: 160px; /* 移动端也相应调整 */
+            }
+            .page-header h1 {
+                font-size: 28px;
+            }
+            .dish-intro {
+                flex-direction: column;
+            }
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+            .step-item {
+                flex-direction: column;
+            }
+            .step-image {
+                width: 100%;
+                height: 200px;
+            }
+            .ingredients-content {
+                flex-direction: column;
+            }
+            .review-content {
+                flex-direction: column;
+            }
+            .hanyuan-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="首页图片/1.png" alt="汉源花椒Logo">
+                椒香汉源
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="2-pepper-culture.html">Pepper Culture</a></li>
+                <li><a href="7-pepper-cuisine.html">Pepper Cuisine</a></li>
+                <li><a href="17-selected-products.html">Selected Products</a></li>
+            </ul>
+        </div>
+    </nav>
+    <section class="page-header">
+        <div>
+            <h1>Mapo Tofu</h1>
+            <p>川菜灵魂之作，汉源花椒的完美演绎</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="dish-intro">
+            <div class="dish-image">
+                <img src="首页图片/麻婆豆腐/大图.png" alt="麻婆豆腐">
+            </div>
+            <div class="dish-info">
+                <h2>麻婆豆腐的传奇</h2>
+                <p>麻婆豆腐是川菜中最具代表性的菜品之一，始创于清朝同治年间，由成都万福桥边一家小饭店的老板娘陈氏所创。因其脸上有麻点，人称"陈麻婆"，她发明的烧豆腐就被称为"陈麻婆豆腐"，后简称为"麻婆豆腐"。</p>
+                <p>这道菜以豆腐为主料，配以牛肉末和汉源花椒，具有麻、辣、烫、香、酥、嫩、鲜、活八大特点，完美展现了川菜的精髓。</p>
+                <div class="dish-meta">
+                    <div class="meta-item">
+                        <div class="meta-value">30分钟</div>
+                        <div class="meta-label">准备时间</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-value">中等</div>
+                        <div class="meta-label">难度</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-value">2-3人</div>
+                        <div class="meta-label">份量</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ingredients-section">
+            <h2 class="section-title">食材准备</h2>
+            <div class="ingredients-content">
+                <div class="ingredients-list">
+                    <div class="ingredient-category">
+                        <h3>主料</h3>
+                        <div class="ingredient-item">
+                            <span class="ingredient-name">嫩豆腐</span>
+                            <span class="ingredient-amount">400克</span>
+                        </div>
+                        <div class="ingredient-item">
+                            <span class="ingredient-name">牛肉末</span>
+                            <span class="ingredient-amount">100克</span>
+                        </div>
+                    </div>
+                    <div class="ingredient-category">
+                        <h3>调料</h3>
+                        <div class="ingredient-item">
+                            <span class="ingredient-name">汉源花椒</span>
+                            <span class="ingredient-amount">15克</span>
+                        </div>
+                        <div class="ingredient-item">
+                            <span class="ingredient-name">郫县豆瓣酱</span>
+                            <span class="ingredient-amount">2汤匙</span>
+                        </div>
+                        <div class="ingredient-item">
+                            <span class="ingredient-name">豆豉</span>
+                            <span class="ingredient-amount">1汤匙</span>
+                        </div>
+                        <div class="ingredient-item">
+                            <span class="ingredient-name">辣椒粉</span>
+                            <span class="ingredient-amount">1茶匙</span>
+                        </div>
+                        <div class="ingredient-item">
+                            <span class="ingredient-name">蒜末</span>
+                            <span class="ingredient-amount">2瓣</span>
+                        </div>
+                        <div class="ingredient-item">
+                            <span class="ingredient-name">姜末</span>
+                            <span class="ingredient-amount">1茶匙</span>
+                        </div>
+                        <div class="ingredient-item">
+                            <span class="ingredient-name">青蒜苗</span>
+                            <span class="ingredient-amount">适量</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ingredients-image">
+                    <img src="首页图片/麻婆豆腐/生成椒麻鸡图片.png" alt="麻婆豆腐食材" height="600">
+                </div>
+            </div>
+        </div>
+
+        <div class="steps-section">
+            <h2 class="section-title">制作步骤</h2>
+            <div class="steps-grid">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>豆腐处理</h3>
+                        <p>将嫩豆腐切成2厘米见方的小块，放入加有少许盐的开水中浸泡10分钟，这样可以使豆腐更加紧实，不易碎。</p>
+                    </div>
+                    <div class="step-image">
+                        <img src="首页图片/麻婆豆腐/1.png" alt="豆腐处理">
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>炒制肉末</h3>
+                        <p>热锅冷油，下入牛肉末，小火煸炒至肉末变色、出油，加入料酒去腥，炒至肉末酥香后盛出备用。</p>
+                    </div>
+                    <div class="step-image">
+                        <img src="首页图片/麻婆豆腐/2.png" alt="炒制肉末">
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>炒制调料</h3>
+                        <p>锅中留底油，加入汉源花椒小火炒香，捞出花椒碾碎备用。再加入郫县豆瓣酱、豆豉、姜末、蒜末炒出红油和香味。</p>
+                    </div>
+                    <div class="step-image">
+                        <img src="首页图片/麻婆豆腐/3.png" alt="炒制调料">
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>烧制豆腐</h3>
+                        <p>加入适量高汤或清水，放入豆腐块，轻轻推匀，小火慢炖5分钟，让豆腐充分吸收汤汁的味道。</p>
+                    </div>
+                    <div class="step-image">
+                        <img src="首页图片/麻婆豆腐/4.png" alt="烧制豆腐">
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>勾芡收汁</h3>
+                        <p>分两次淋入水淀粉勾芡，第一次使汤汁浓稠，第二次使芡汁包裹在豆腐表面。加入炒好的牛肉末和青蒜苗。</p>
+                    </div>
+                    <div class="step-image">
+                        <img src="首页图片/麻婆豆腐/5.png" alt="勾芡收汁">
+                    </div>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>装盘点缀</h3>
+                        <p>将麻婆豆腐盛入碗中，撒上碾碎的汉源花椒粉和少许辣椒粉，淋上热油激发出香味，最后点缀青蒜苗即可。</p>
+                    </div>
+                    <div class="step-image">
+                        <img src="首页图片/麻婆豆腐/6.png" alt="装盘点缀">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="review-section">
+            <h2 class="section-title">菜品点评</h2>
+            <div class="review-content">
+                <div class="review-text">
+                    <p>麻婆豆腐是川菜中极具代表性的菜品，其独特的风味在于"麻、辣、烫、香、酥、嫩、鲜、活"八大特点的完美融合。</p>
+                    <p>正宗的麻婆豆腐讲究"麻而不苦，辣而不燥"，豆腐嫩滑而不碎，牛肉酥香而不硬，汤汁红亮而不浊，各种味道层次分明却又和谐统一。</p>
+                    <p>这道菜的灵魂在于汉源花椒的使用，其独特的麻香为整道菜提供了立体的味觉体验，使麻婆豆腐区别于其他辣味菜肴，成为川菜中的经典。</p>
+                </div>
+                <div class="review-features">
+                    <div class="feature-item">
+                        <div class="feature-name">
+                            <span>麻度</span>
+                            <span>9/10</span>
+                        </div>
+                        <div class="feature-bar">
+                            <div class="feature-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-name">
+                            <span>辣度</span>
+                            <span>7/10</span>
+                        </div>
+                        <div class="feature-bar">
+                            <div class="feature-fill" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-name">
+                            <span>香气</span>
+                            <span>9/10</span>
+                        </div>
+                        <div class="feature-bar">
+                            <div class="feature-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-name">
+                            <span>口感</span>
+                            <span>8/10</span>
+                        </div>
+                        <div class="feature-bar">
+                            <div class="feature-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-name">
+                            <span>复杂度</span>
+                            <span>8/10</span>
+                        </div>
+                        <div class="feature-bar">
+                            <div class="feature-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hanyuan-section">
+            <h2 class="section-title">汉源花椒的作用</h2>
+            <div class="hanyuan-content">
+                <div class="hanyuan-text">
+                    <p>在麻婆豆腐这道经典川菜中，汉源花椒扮演着不可或缺的角色，它不仅是"麻"这一核心味觉的来源，更是整道菜风味层次的关键。</p>
+                    <div class="hanyuan-points">
+                        <div class="hanyuan-point">
+                            <div class="hanyuan-point-icon">🌶️</div>
+                            <div class="hanyuan-point-text">
+                                <h4>提供纯正麻味</h4>
+                                <p>汉源花椒含有丰富的羟基-α-山椒素，这是产生纯正麻味的关键成分。与其他花椒相比，汉源花椒的麻味更加纯正持久，不会产生苦涩味。</p>
+                            </div>
+                        </div>
+                        <div class="hanyuan-point">
+                            <div class="hanyuan-point-icon">👃</div>
+                            <div class="hanyuan-point-text">
+                                <h4>提升香气层次</h4>
+                                <p>汉源花椒精油含量高达7-9%，远高于其他品种。在热油激发下，其独特的芳香物质充分释放，为麻婆豆腐增添了浓郁的复合香气。</p>
+                            </div>
+                        </div>
+                        <div class="hanyuan-point">
+                            <div class="hanyuan-point-icon">⚖️</div>
+                            <div class="hanyuan-point-text">
+                                <h4>平衡辣味</h4>
+                                <p>汉源花椒的麻味能够有效平衡辣椒的刺激感，使麻婆豆腐达到"麻而不木，辣而不燥"的完美境界，避免了单纯辣味的单调和刺激。</p>
+                            </div>
+                        </div>
+                        <div class="hanyuan-point">
+                            <div class="hanyuan-point-icon">👅</div>
+                            <div class="hanyuan-point-text">
+                                <h4>增强回味</h4>
+                                <p>汉源花椒的麻味能够在口中持续较长时间，与豆腐的嫩滑、牛肉的酥香形成对比，创造出丰富而有层次的口感体验。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hanyuan-image">
+                    <img src="首页图片/麻婆豆腐/生成椒麻鸡图片(2).png" alt="汉源花椒" height="600">
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="7-pepper-cuisine.html" class="back-link">Back to Pepper Cuisine</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 汉源花椒文化传播</p>
+    </footer>
+</body>
+</html>
+
+

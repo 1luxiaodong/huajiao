@@ -1,0 +1,306 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More Products - 椒香汉源</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding-top: 70px;
+            background-color: #f9f9f9;
+        }
+        .navbar {
+            background: #8B0000;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        .nav-menu li {
+            margin-left: 20px;
+        }
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        .nav-menu li a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .nav-menu li a.active {
+            background: rgba(255,255,255,0.2);
+        }
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 0 auto 20px;
+            padding: 0 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        .breadcrumb a {
+            color: #8B0000;
+            text-decoration: none;
+        }
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('首页图片/more-banner.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-header h1 {
+            font-size: 36px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            padding: 0 20px;
+        }
+        .content-section {
+            padding: 20px 20px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #8B0000;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #8B0000;
+            margin: 15px auto;
+        }
+        .intro-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        .intro-section p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* 产品展示 */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        .product-image {
+            height: 300px;
+            overflow: hidden;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-content {
+            padding: 25px;
+        }
+        .product-name {
+            color: #8B0000;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .product-desc {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .product-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #8B0000;
+            margin-bottom: 20px;
+        }
+        .buy-btn {
+            display: inline-block;
+            background: #8B0000;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        .buy-btn:hover {
+            background: #A52A2A;
+        }
+        
+        .back-link {
+            display: inline-block;
+            background: #8B0000;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 30px;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            background: #A52A2A;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            .nav-menu {
+                margin-top: 15px;
+            }
+            .nav-menu li {
+                margin-left: 10px;
+                margin-right: 10px;
+            }
+            .page-header {
+                height: 150px;
+            }
+            .page-header h1 {
+                font-size: 28px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .intro-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="首页图片/1.png" alt="汉源花椒Logo">
+                椒香汉源
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="2-pepper-culture.html">Pepper Culture</a></li>
+                <li><a href="7-pepper-cuisine.html">Pepper Cuisine</a></li>
+                <li><a href="17-selected-products.html">Selected Products</a></li>
+            </ul>
+        </div>
+    </nav>
+    <section class="page-header">
+      <h1>More Products</h1>
+    </section>
+
+    <section class="content-section">
+        <div class="intro-section">
+            <p>除了经典的花椒产品，我们还为您准备了更多创新贡品，将千年贡椒与现代工艺完美结合，带来全新的味觉体验。</p>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="首页图片/甄选贡品/223dbe6310d29753.jpg" alt="花椒啤酒" width="600">
+                </div>
+                <div class="product-content">
+                    <div class="product-name">花椒啤酒</div>
+                    <div class="product-desc">精选汉源花椒与优质麦芽酿造，酒体清爽，入口带有淡淡麻香，回味悠长，是精酿啤酒的创新之作。</div>
+                    <div class="product-price">¥55 / 500ml / 6罐</div>
+                    <a href="#" class="buy-btn">立即购买</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="首页图片/甄选贡品/Screenshot_2026-03-26-14-14-48-450_com.ss.android(1).jpg" alt="贡椒礼盒">
+                </div>
+                <div class="product-content">
+                    <div class="product-name">贡椒礼盒</div>
+                    <div class="product-desc">精美礼盒包装，内含特级干花椒、花椒油、花椒粉，送礼佳品，尽显尊贵与心意。</div>
+                    <div class="product-price">¥112 / 礼盒</div>
+                    <a href="#" class="buy-btn">立即购买</a>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="17-selected-products.html" class="back-link">Back to Selected Products</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 汉源花椒文化传播</p>
+    </footer>
+</body>
+</html>
+
+

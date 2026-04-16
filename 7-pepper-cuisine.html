@@ -1,0 +1,597 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pepper Cuisine - 椒香汉源</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding-top: 70px;
+            background-color: #f9f9f9;
+        }
+        .navbar {
+            background: #8B0000;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        .nav-menu li {
+            margin-left: 20px;
+        }
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        .nav-menu li a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .nav-menu li a.active {
+            background: rgba(255,255,255,0.2);
+        }
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 0 auto 20px;
+            padding: 0 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        .breadcrumb a {
+            color: #8B0000;
+            text-decoration: none;
+        }
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('首页图片/recipes-banner.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-header h1 {
+            font-size: 32px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            padding: 0 20px;
+        }
+        .content-section {
+            padding: 20px 20px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #8B0000;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #8B0000;
+            margin: 15px auto;
+        }
+        .intro-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        .intro-section p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* 花椒菜谱 */
+        .recipes-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .recipe-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .recipe-card:hover {
+            transform: translateY(-5px);
+        }
+        .recipe-image {
+            height: 200px;
+            overflow: hidden;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .recipe-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .recipe-content {
+            padding: 20px;
+            text-align: center;
+        }
+        .recipe-name {
+            color: #8B0000;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .recipe-desc {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .view-recipe {
+            display: inline-block;
+            background: #8B0000;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        .view-recipe:hover {
+            background: #A52A2A;
+        }
+        
+        /* 花椒应用技巧 - 添加背景图片 */
+        .tips-section {
+            background: white url('首页图片/tips-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .tips-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 10px;
+            z-index: 1;
+        }
+        .tips-section > * {
+            position: relative;
+            z-index: 2;
+        }
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .tip-item {
+            padding: 25px;
+            border-radius: 10px;
+            background: rgba(249, 249, 249, 0.9);
+            transition: transform 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .tip-item:hover {
+            transform: translateY(-5px);
+        }
+        .tip-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tip-icon img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .tip-item h4 {
+            color: #8B0000;
+            margin-bottom: 15px;
+            font-size: 20px;
+            text-align: center;
+        }
+        .tip-item p {
+            color: #666;
+            line-height: 1.6;
+            text-align: center;
+        }
+        
+        /* 其他菜系 - 添加背景图片 */
+        .other-cuisines {
+            background: white url('首页图片/cuisines-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .other-cuisines::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 10px;
+            z-index: 1;
+        }
+        .other-cuisines > * {
+            position: relative;
+            z-index: 2;
+        }
+        .cuisine-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .cuisine-item {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(249, 249, 249, 0.9);
+            transition: transform 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .cuisine-item:hover {
+            transform: translateY(-5px);
+        }
+        .cuisine-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cuisine-icon img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .cuisine-item h4 {
+            color: #8B0000;
+            margin-bottom: 10px;
+        }
+        .cuisine-item p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            .nav-menu {
+                margin-top: 15px;
+            }
+            .nav-menu li {
+                margin-left: 10px;
+                margin-right: 10px;
+            }
+            .page-header {
+                height: 150px;
+            }
+            .page-header h1 {
+                font-size: 28px;
+            }
+            .recipes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+            .cuisine-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .intro-section {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .recipes-grid,
+            .cuisine-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="首页图片/1.png" alt="汉源花椒Logo">
+                椒香汉源
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="2-pepper-culture.html">Pepper Culture</a></li>
+                <li><a href="7-pepper-cuisine.html" class="active">Pepper Cuisine</a></li>
+                <li><a href="17-selected-products.html">Selected Products</a></li>
+            </ul>
+        </div>
+    </nav>
+    <section class="page-header">
+        <h1>Pepper Cuisine</h1>
+    </section>
+
+    <section class="content-section">
+        <div class="intro-section">
+            <p>汉源花椒以其独特的麻香风味，成为中华美食中不可或缺的调味佳品。从川菜的麻辣鲜香到全国各地的特色菜肴，花椒都能为美食增添独特的风味层次。本页将带您探索花椒在各类美食中的精彩应用。</p>
+        </div>
+        
+        <div class="recipes-section">
+            <h2 class="section-title">川菜经典与花椒菜谱</h2>
+            <div class="recipes-grid">
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="首页图片/椒香百味/1 (9).png" alt="麻婆豆腐">
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-name">Mapo Tofu</div>
+                        <p class="recipe-desc">川菜代表作，豆腐滑嫩，牛肉末与汉源花椒完美结合，麻辣鲜香。</p>
+                        <a href="8-mapo-tofu.html" class="view-recipe">查看食谱</a>
+                    </div>
+                </div>
+                
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="首页图片/椒香百味/1 (1).png" alt="水煮鱼">
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-name">Boiled Fish</div>
+                        <p class="recipe-desc">鲜嫩鱼片配以大量汉源花椒，麻辣鲜香，汤汁浓郁。</p>
+                        <a href="9-boiled-fish.html" class="view-recipe">查看食谱</a>
+                    </div>
+                </div>
+                
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="首页图片/椒香百味/1 (2).png" alt="椒麻鸡">
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-name">Pepper Chicken</div>
+                        <p class="recipe-desc">鲜嫩鸡肉配以汉源花椒，麻香四溢，口感层次丰富。</p>
+                        <a href="10-pepper-chicken.html" class="view-recipe">查看食谱</a>
+                    </div>
+                </div>
+                
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="首页图片/椒香百味/1 (3).png" alt="夫妻肺片">
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-name">Sliced Beef Offal</div>
+                        <p class="recipe-desc">牛杂配以汉源花椒和红油，麻辣鲜香，口感丰富。</p>
+                        <a href="11-sliced-beef-offal.html" class="view-recipe">查看食谱</a>
+                    </div>
+                </div>
+                
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="首页图片/椒香百味/1 (4).png" alt="毛血旺">
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-name">Mao Xue Wang</div>
+                        <p class="recipe-desc">川渝经典火锅菜，血旺、毛肚等配以大量花椒，麻辣过瘾。</p>
+                        <a href="12-mao-xue-wang.html" class="view-recipe">查看食谱</a>
+                    </div>
+                </div>
+                
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="首页图片/椒香百味/1 (5).png" alt="辣子鸡">
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-name">Spicy Chicken</div>
+                        <p class="recipe-desc">香酥鸡肉与花椒、干辣椒完美融合，麻辣鲜香，回味无穷。</p>
+                        <a href="13-spicy-chicken.html" class="view-recipe">查看食谱</a>
+                    </div>
+                </div>
+                
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="首页图片/椒香百味/1 (6).png" alt="水煮肉片">
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-name">Boiled Pork Slices</div>
+                        <p class="recipe-desc">嫩滑肉片配以花椒和辣椒，麻辣鲜香，开胃下饭。</p>
+                        <a href="14-boiled-pork-slices.html" class="view-recipe">查看食谱</a>
+                    </div>
+                </div>
+                
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="首页图片/椒香百味/1 (7).png" alt="宫保鸡丁">
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-name">Kung Pao Chicken</div>
+                        <p class="recipe-desc">川菜经典，鸡肉嫩滑，花生香脆，花椒提味，酸甜微麻。</p>
+                        <a href="15-kung-pao-chicken.html" class="view-recipe">查看食谱</a>
+                    </div>
+                </div>
+                
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="首页图片/椒香百味/1 (8).png" alt="回锅肉">
+                    </div>
+                    <div class="recipe-content">
+                        <div class="recipe-name">Twice-Cooked Pork</div>
+                        <p class="recipe-desc">川菜家常经典，五花肉肥而不腻，配以花椒和郫县豆瓣，香气四溢。</p>
+                        <a href="16-twice-cooked-pork.html" class="view-recipe">查看食谱</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tips-section">
+            <h2 class="section-title">花椒应用技巧</h2>
+            <div class="tips-grid">
+                <div class="tip-item">
+                    <div class="tip-icon">
+                        <img src="首页图片/椒香百味/2 (1).png" alt="油炸技巧">
+                    </div>
+                    <h4>油炸提香</h4>
+                    <p>将汉源花椒放入热油中炸至微黄，可使花椒的麻香充分释放，制成花椒油，用于凉拌菜或炒菜提香。</p>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">
+                        <img src="首页图片/椒香百味/2 (4).png" alt="研磨技巧">
+                    </div>
+                    <h4>研磨成粉</h4>
+                    <p>将干花椒研磨成粉，可用于腌制肉类或直接撒在菜肴上，增加麻香味，注意现磨现用以保持风味。</p>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">
+                        <img src="首页图片/椒香百味/2 (3).png" alt="整粒使用">
+                    </div>
+                    <h4>整粒使用</h4>
+                    <p>在炖煮菜肴时放入整粒花椒，可缓慢释放麻味，使菜肴味道更加醇厚，食用前可捞出。</p>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">
+                        <img src="首页图片/椒香百味/2 (2).png" alt="搭配使用">
+                    </div>
+                    <h4>搭配使用</h4>
+                    <p>汉源花椒可与辣椒、八角、桂皮等香料搭配使用，创造出层次丰富的复合香味。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="other-cuisines">
+            <h2 class="section-title">花椒在其他菜系的应用</h2>
+            <div class="cuisine-list">
+                <div class="cuisine-item">
+                    <div class="cuisine-icon">
+                        <img src="首页图片/椒香百味/3 (2).png" alt="火锅">
+                    </div>
+                    <h4>火锅底料</h4>
+                    <p>汉源花椒是川渝火锅的灵魂，为汤底提供独特的麻香风味。</p>
+                </div>
+                <div class="cuisine-item">
+                    <div class="cuisine-icon">
+                        <img src="首页图片/椒香百味/3 (1).png" alt="卤味">
+                    </div>
+                    <h4>卤味制品</h4>
+                    <p>在卤水中加入花椒，可去除腥味，增加复合香气。</p>
+                </div>
+                <div class="cuisine-item">
+                    <div class="cuisine-icon">
+                        <img src="首页图片/椒香百味/3 (6).png" alt="凉拌">
+                    </div>
+                    <h4>凉拌菜</h4>
+                    <p>花椒油是凉拌菜的最佳伴侣，提香开胃。</p>
+                </div>
+                <div class="cuisine-item">
+                    <div class="cuisine-icon">
+                        <img src="首页图片/椒香百味/3 (5).png" alt="面食">
+                    </div>
+                    <h4>面食调味</h4>
+                    <p>在担担面、小面等面食中加入花椒，提升风味层次。</p>
+                </div>
+                <div class="cuisine-item">
+                    <div class="cuisine-icon">
+                        <img src="首页图片/椒香百味/3 (4).png" alt="汤品">
+                    </div>
+                    <h4>汤品提味</h4>
+                    <p>少量花椒可为清汤增添微妙麻香，提升口感。</p>
+                </div>
+                <div class="cuisine-item">
+                    <div class="cuisine-icon">
+                        <img src="首页图片/椒香百味/3 (3).png" alt="烧烤">
+                    </div>
+                    <h4>烧烤调料</h4>
+                    <p>花椒粉是烧烤调料的重要组成部分。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 汉源花椒文化传播</p>
+    </footer>
+</body>
+</html>
+

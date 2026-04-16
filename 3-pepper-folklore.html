@@ -1,0 +1,297 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pepper Folklore - 椒香汉源</title>
+    <style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+body {
+	font-family: "Microsoft YaHei", sans-serif;
+	line-height: 1.6;
+	color: #333;
+	padding-top: 70px;
+	background-color: #f9f9f9;
+}
+.navbar {
+	background: #8B0000;
+	padding: 15px 0;
+	position: fixed;
+	width: 100%;
+	top: 0;
+	z-index: 1000;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.nav-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 20px;
+}
+.logo {
+	color: white;
+	font-size: 24px;
+	font-weight: bold;
+	display: flex;
+	align-items: center;
+}
+.logo img {
+	height: 40px;
+	margin-right: 10px;
+}
+.nav-menu {
+	display: flex;
+	list-style: none;
+}
+.nav-menu li {
+	margin-left: 20px;
+}
+.nav-menu li a {
+	color: white;
+	text-decoration: none;
+	padding: 8px 16px;
+	border-radius: 4px;
+	transition: background 0.3s;
+}
+.nav-menu li a:hover {
+	background: rgba(255,255,255,0.2);
+}
+.nav-menu li a.active {
+	background: rgba(255,255,255,0.2);
+}
+.breadcrumb {
+	max-width: 1200px;
+	margin: 0 auto 20px;
+	padding: 0 20px;
+	font-size: 14px;
+	color: #666;
+}
+.breadcrumb a {
+	color: #8B0000;
+	text-decoration: none;
+}
+.page-header {
+	background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('首页图片/folklore-banner.jpg');
+	background-size: cover;
+	background-position: center;
+	height: 200px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	text-align: center;
+	margin-bottom: 40px;
+}
+.page-header h1 {
+	font-size: 36px;
+	text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+	padding: 0 20px;
+}
+.content-section {
+	padding: 20px 20px 60px;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+.section-title {
+	text-align: center;
+	font-size: 32px;
+	color: #8B0000;
+	margin-bottom: 40px;
+	position: relative;
+}
+.section-title:after {
+	content: '';
+	display: block;
+	width: 80px;
+	height: 3px;
+	background: #8B0000;
+	margin: 15px auto;
+}
+.intro-section {
+	background: white;
+	padding: 40px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	margin-bottom: 50px;
+	text-align: center;
+}
+.intro-section p {
+	font-size: 18px;
+	line-height: 1.8;
+	color: #666;
+	max-width: 800px;
+	margin: 0 auto;
+}
+.folklore-content {
+	display: flex;
+	gap: 40px;
+	margin-bottom: 50px;
+}
+.folklore-text {
+	flex: 1;
+}
+.folklore-image {
+	flex: 1;
+	text-align: center;
+}
+.folklore-image img {
+	max-width: 100%;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.folklore-list {
+	margin-top: 20px;
+}
+.folklore-item {
+	margin-bottom: 15px;
+	padding-left: 20px;
+	position: relative;
+}
+.folklore-item:before {
+	content: '•';
+	color: #8B0000;
+	font-size: 20px;
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+.festival-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 30px;
+	margin-top: 40px;
+}
+.festival-card {
+	background: white;
+	padding: 30px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	text-align: center;
+}
+.festival-icon {
+	font-size: 48px;
+	margin-bottom: 20px;
+	color: #8B0000;
+}
+.festival-card h3 {
+	font-size: 22px;
+	margin-bottom: 15px;
+	color: #8B0000;
+}
+.festival-card p {
+	color: #666;
+}
+.back-link {
+	display: inline-block;
+	background: #8B0000;
+	color: white;
+	padding: 10px 20px;
+	border-radius: 5px;
+	text-decoration: none;
+	margin-top: 30px;
+	transition: background 0.3s;
+}
+.back-link:hover {
+	background: #A52A2A;
+}
+footer {
+	background: #333;
+	color: white;
+	text-align: center;
+	padding: 30px 20px;
+	margin-top: 60px;
+}
+ @media (max-width: 768px) {
+.nav-container {
+	flex-direction: column;
+}
+.nav-menu {
+	margin-top: 15px;
+}
+.nav-menu li {
+	margin-left: 10px;
+	margin-right: 10px;
+}
+.page-header {
+	height: 150px;
+}
+.page-header h1 {
+	font-size: 28px;
+}
+.folklore-content {
+	flex-direction: column;
+}
+.festival-grid {
+	grid-template-columns: 1fr;
+}
+.intro-section {
+	padding: 30px 20px;
+}
+}
+</style>
+    </head>
+    <body>
+<nav class="navbar">
+      <div class="nav-container">
+    <div class="logo"> <img src="首页图片/1.png" alt="汉源花椒Logo"> 椒香汉源 </div>
+    <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="2-pepper-culture.html">Pepper Culture</a></li>
+          <li><a href="7-pepper-cuisine.html">Pepper Cuisine</a></li>
+          <li><a href="17-selected-products.html">Selected Products</a></li>
+        </ul>
+  </div>
+    </nav>
+<section class="page-header">
+      <h1>Pepper Folklore</h1>
+    </section>
+<section class="content-section">
+      <div class="intro-section">
+    <p>汉源花椒不仅是一种调味品，更深深融入了当地人民的生活和文化中，形成了独特的民俗传统和节日庆典。</p>
+  </div>
+      <div class="folklore-content">
+    <div class="folklore-text">
+          <h2 class="section-title">民俗活动</h2>
+          <p>汉源花椒的种植历史超过千年，形成了丰富的民俗文化。这些民俗活动不仅是当地人民生活的组成部分，也是汉源花椒文化的重要载体。</p>
+          <div class="folklore-list">
+        <div class="folklore-item"> <strong>椒神祭祀</strong> - 每年花椒采摘季节，椒农们会举行祭祀仪式，祈求椒神保佑丰收。祭祀活动包括献祭、祈福和传统歌舞表演。 </div>
+        <div class="folklore-item"> <strong>花椒民歌</strong> - 当地流传着许多与花椒相关的民歌，如《贡椒谣》、《采椒歌》等，传唱花椒种植和采摘的故事，表达对丰收的期盼。 </div>
+        <div class="folklore-item"> <strong>花椒婚俗</strong> - 在当地传统婚礼中，花椒被用作吉祥物，象征多子多福和美满婚姻。新娘的嫁妆中常包含花椒，寓意香火绵延。 </div>
+        <div class="folklore-item"> <strong>花椒驱邪</strong> - 在传统习俗中，花椒被认为有驱邪避灾的功效，常在重要节日和仪式中使用，保佑家庭平安。 </div>
+      </div>
+        </div>
+    <div class="folklore-image"> <img src="首页图片/花椒民俗活动.png" alt="汉源花椒民俗活动"> </div>
+  </div>
+      <h2 class="section-title">传统节日</h2>
+      <div class="festival-grid">
+    <div class="festival-card">
+          <div class="festival-icon">🎉</div>
+          <h3>贡椒节</h3>
+          <p>每年农历七月举办的盛大节日，纪念汉源花椒成为贡品的历史。活动包括传统祭祀、花椒美食展和民间艺术表演。</p>
+        </div>
+    <div class="festival-card">
+          <div class="festival-icon">🌶️</div>
+          <h3>采椒节</h3>
+          <p>花椒成熟季节举办的庆祝活动，椒农们载歌载舞庆祝丰收，游客可以体验采摘花椒的乐趣。</p>
+        </div>
+    <div class="festival-card">
+          <div class="festival-icon">🍲</div>
+          <h3>花椒美食节</h3>
+          <p>展示花椒在烹饪中的多样化应用，包括传统川菜和创新料理，是美食爱好者的盛会。</p>
+        </div>
+  </div>
+      <div style="text-align: center;"> <a href="2-pepper-culture.html" class="back-link">Back to Pepper Culture</a> </div>
+    </section>
+<footer>
+      <p>&copy; 2025 汉源花椒文化传播</p>
+    </footer>
+</body>
+</html>
+
+

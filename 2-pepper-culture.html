@@ -1,0 +1,638 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pepper Culture - 椒香汉源</title>
+    <style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+body {
+	font-family: "Microsoft YaHei", sans-serif;
+	line-height: 1.6;
+	color: #333;
+	padding-top: 70px;
+	background-color: #f9f9f9;
+}
+.navbar {
+	background: #8B0000;
+	padding: 15px 0;
+	position: fixed;
+	width: 100%;
+	top: 0;
+	z-index: 1000;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.nav-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 20px;
+}
+.logo {
+	color: white;
+	font-size: 24px;
+	font-weight: bold;
+	display: flex;
+	align-items: center;
+}
+.logo img {
+	height: 40px;
+	margin-right: 10px;
+}
+.nav-menu {
+	display: flex;
+	list-style: none;
+}
+.nav-menu li {
+	margin-left: 20px;
+}
+.nav-menu li a {
+	color: white;
+	text-decoration: none;
+	padding: 8px 16px;
+	border-radius: 4px;
+	transition: background 0.3s;
+}
+.nav-menu li a:hover {
+	background: rgba(255,255,255,0.2);
+}
+.nav-menu li a.active {
+	background: rgba(255,255,255,0.2);
+}
+.page-header {
+	background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('首页图片/culture-banner.jpg');
+	background-size: cover;
+	background-position: center;
+	height: 200px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	text-align: center;
+	margin-bottom: 40px;
+}
+.page-header h1 {
+	font-size: 36px;
+	text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+	padding: 0 20px;
+}
+.content-section {
+	padding: 20px 20px 60px;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+.section-title {
+	text-align: center;
+	font-size: 32px;
+	color: #8B0000;
+	margin-bottom: 40px;
+	position: relative;
+}
+.section-title:after {
+	content: '';
+	display: block;
+	width: 80px;
+	height: 3px;
+	background: #8B0000;
+	margin: 15px auto;
+}
+.intro-section {
+	background: white;
+	padding: 40px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	margin-bottom: 50px;
+	text-align: center;
+}
+.intro-section p {
+	font-size: 18px;
+	line-height: 1.8;
+	color: #666;
+	max-width: 800px;
+	margin: 0 auto;
+}
+/* 子页面导航网格 - 两行两列 */
+.subpage-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 30px;
+	margin-top: 40px;
+	margin-bottom: 60px;
+}
+.subpage-card {
+	background: white;
+	border-radius: 10px;
+	overflow: hidden;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	transition: all 0.3s ease;
+	text-decoration: none;
+	color: inherit;
+	display: flex;
+	flex-direction: column;
+}
+.subpage-card:hover {
+	transform: translateY(-10px);
+	box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+.subpage-image {
+	height: 300px;
+	overflow: hidden;
+	background: #f0f0f0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #8B0000;
+	font-size: 60px;
+}
+.subpage-content {
+	padding: 25px;
+	flex-grow: 1;
+	display: flex;
+	flex-direction: column;
+}
+.subpage-content h3 {
+	font-size: 22px;
+	color: #8B0000;
+	margin-bottom: 15px;
+}
+.subpage-content p {
+	color: #666;
+	margin-bottom: 20px;
+	flex-grow: 1;
+}
+.read-more {
+	display: inline-block;
+	background: #8B0000;
+	color: white;
+	padding: 10px 20px;
+	border-radius: 5px;
+	text-align: center;
+	transition: background 0.3s;
+	font-weight: bold;
+	margin-top: auto;
+}
+.read-more:hover {
+	background: #A52A2A;
+}
+/* 历史时间轴 */
+.history-timeline {
+	display: flex;
+	flex-direction: column;
+	gap: 30px;
+	margin-bottom: 50px;
+	position: relative;
+}
+.history-timeline::before {
+	content: '';
+	position: absolute;
+	left: 50px;
+	top: 0;
+	bottom: 0;
+	width: 3px;
+	background: #8B0000;
+	transform: translateX(-50%);
+}
+.timeline-item {
+	background: white;
+	padding: 30px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	position: relative;
+	margin-left: 100px;
+}
+.timeline-year {
+	position: absolute;
+	left: -100px;
+	top: 30px;
+	background: #8B0000;
+	color: white;
+	padding: 10px 15px;
+	border-radius: 20px;
+	font-weight: bold;
+	font-size: 18px;
+	text-align: center;
+	width: 80px;
+}
+/* 历史资料部分 - 两行两列 */
+.historical-section {
+	background: white;
+	padding: 40px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	margin-top: 60px;
+}
+.historical-docs {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 30px;
+	margin-top: 30px;
+}
+.doc-item {
+	padding: 20px;
+	border-radius: 10px;
+	background: #f9f9f9;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	transition: transform 0.3s;
+}
+.doc-item:hover {
+	transform: translateY(-5px);
+}
+.doc-icon {
+	font-size: 48px;
+	margin-bottom: 20px;
+	color: #8B0000;
+}
+.doc-item h4 {
+	color: #8B0000;
+	margin-bottom: 10px;
+	font-size: 20px;
+}
+.doc-item p {
+	color: #666;
+	line-height: 1.6;
+}
+/* 文化价值 */
+.culture-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 30px;
+	margin-top: 40px;
+}
+.culture-card {
+	background: white;
+	padding: 30px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	transition: transform 0.3s;
+}
+.culture-card:hover {
+	transform: translateY(-5px);
+}
+.culture-card img {
+	width: 80px;
+	height: 80px;
+	margin-bottom: 20px;
+	object-fit: contain;
+}
+.culture-card h3 {
+	font-size: 22px;
+	margin-bottom: 15px;
+	color: #8B0000;
+}
+.culture-card p {
+	color: #666;
+}
+/* 地理环境 */
+.geography-section {
+	background: white;
+	padding: 40px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	margin-top: 60px;
+}
+.geography-content {
+	display: flex;
+	align-items: center;
+	gap: 40px;
+	margin-top: 30px;
+}
+.geography-text {
+	flex: 1;
+}
+.geography-image {
+	flex: 1;
+	text-align: center;
+}
+.geography-image img {
+	max-width: 100%;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+/* 荣誉认证 - 带放大功能 */
+.honor-badges {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 30px;
+	margin-top: 40px;
+}
+.honor-badge {
+	text-align: center;
+	padding: 20px;
+	background: white;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	cursor: pointer;
+	transition: transform 0.3s;
+}
+.honor-badge:hover {
+	transform: translateY(-5px);
+}
+.honor-badge img {
+	width: 100px;
+	height: 100px;
+	margin-bottom: 15px;
+	object-fit: contain;
+	transition: transform 0.3s;
+}
+.honor-badge:hover img {
+	transform: scale(1.05);
+}
+.honor-badge p {
+	color: #666;
+	font-size: 14px;
+}
+/* 图片放大模态框 */
+.modal {
+	display: none;
+	position: fixed;
+	z-index: 2000;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0,0,0,0.8);
+	animation: fadeIn 0.3s;
+}
+.modal-content {
+	position: relative;
+	margin: auto;
+	display: block;
+	max-width: 80%;
+	max-height: 80%;
+	top: 50%;
+	transform: translateY(-50%);
+	border-radius: 10px;
+	box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+	animation: zoomIn 0.3s;
+}
+.modal-caption {
+	text-align: center;
+	color: white;
+	padding: 10px;
+	font-size: 18px;
+}
+.close {
+	position: absolute;
+	top: 15px;
+	right: 35px;
+	color: #f1f1f1;
+	font-size: 40px;
+	font-weight: bold;
+	cursor: pointer;
+	transition: 0.3s;
+}
+.close:hover {
+	color: #bbb;
+}
+ @keyframes fadeIn {
+ from {
+opacity: 0;
+}
+to {
+	opacity: 1;
+}
+}
+ @keyframes zoomIn {
+ from {
+transform: translateY(-50%) scale(0.8);
+}
+to {
+	transform: translateY(-50%) scale(1);
+}
+}
+footer {
+	background: #333;
+	color: white;
+	text-align: center;
+	padding: 30px 20px;
+	margin-top: 60px;
+}
+ @media (max-width: 768px) {
+.nav-container {
+	flex-direction: column;
+}
+.nav-menu {
+	margin-top: 15px;
+}
+.nav-menu li {
+	margin-left: 10px;
+	margin-right: 10px;
+}
+.page-header {
+	height: 150px;
+}
+.page-header h1 {
+	font-size: 28px;
+}
+.history-timeline::before {
+	left: 30px;
+}
+.timeline-item {
+	margin-left: 60px;
+}
+.timeline-year {
+	left: -60px;
+	width: 50px;
+	font-size: 14px;
+	padding: 8px 10px;
+}
+.geography-content {
+	flex-direction: column;
+}
+.subpage-grid,  .culture-grid,  .historical-docs,  .honor-badges {
+	grid-template-columns: 1fr;
+}
+.intro-section {
+	padding: 30px 20px;
+}
+.modal-content {
+	max-width: 95%;
+}
+}
+</style>
+    </head>
+    <body>
+<nav class="navbar">
+      <div class="nav-container">
+    <div class="logo"> <img src="首页图片/1.png" alt="汉源花椒Logo"> 椒香汉源 </div>
+    <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="2-pepper-culture.html" class="active">Pepper Culture</a></li>
+          <li><a href=  "7-pepper-cuisine.html">Pepper Cuisine</a></li>
+          <li><a href="17-selected-products.html">Selected Products</a></li>
+        </ul>
+  </div>
+    </nav>
+<section class="page-header">
+      <h1>Pepper Culture</h1>
+    </section>
+<section class="content-section">
+      <div class="intro-section">
+    <p>汉源花椒拥有两千多年的人工栽培历史，其中拥有超过一千二百年的贡品历史，自唐朝元和年间就被列为皇室贡品，素有"千年贡椒"的美誉。这种深厚的历史文化底蕴使汉源花椒不仅仅是一种农产品，更成为了地方文化的重要载体和活态文化遗产。</p>
+  </div>
+      
+      <!-- 子页面导航网格 - 两行两列 -->
+      <h2 class="section-title">文化专题</h2>
+      <div class="subpage-grid"> <a href="3-pepper-folklore.html" class="subpage-card">
+        <div class="subpage-image"><img src="首页图片/花椒民俗.jpeg" width="600" height="400"></div>
+        <div class="subpage-content">
+        <h3>Pepper Folklore</h3>
+        <p>探索汉源花椒相关的民俗活动、传统节日和民间传说，了解花椒如何融入当地人民的生活和文化。</p>
+        <div class="read-more">探索民俗</div>
+      </div>
+        </a> <a href="4-harvesting-techniques.html" class="subpage-card">
+        <div class="subpage-image"><img src="首页图片/采摘技艺.png" width="600" height="368"></div>
+        <div class="subpage-content">
+          <h3>Harvesting Techniques</h3>
+          <p>深入了解汉源花椒的传统采摘技艺、加工工艺和品质控制，感受千年传承的手工智慧。</p>
+          <div class="read-more">了解技艺</div>
+        </div>
+        </a> <a href="5-quality-comparison.html" class="subpage-card">
+        <div class="subpage-image"><img src="首页图片/品质对比.jpeg" width="600" height="316"></div>
+        <div class="subpage-content">
+          <h3>Quality Comparison</h3>
+          <p>分析汉源花椒与其他地区花椒的差异，了解为何汉源花椒能成为千年贡品的品质奥秘。</p>
+          <div class="read-more">品质分析</div>
+        </div>
+        </a> <a href="6-modern-development.html" class="subpage-card">
+        <div class="subpage-image"><img src="首页图片/现代发展.jpeg" width="600" height="380"></div>
+        <div class="subpage-content">
+          <h3>Modern Development</h3>
+          <p>了解汉源花椒产业的现代化发展、科技创新和市场拓展，见证传统产业的现代转型。</p>
+          <div class="read-more">现代发展</div>
+        </div>
+        </a> </div>
+      <h2 class="section-title">历史沿革</h2>
+      <div class="history-timeline">
+    <div class="timeline-item">
+          <div class="timeline-year">唐朝<br>
+        元和年间</div>
+          <h3>贡品之始</h3>
+          <p>汉源花椒开始被列为皇室贡品，开启了千年贡椒的传奇历史。据《元和郡县图志》记载，汉源花椒因其独特风味被选为贡品，专供皇室享用。</p>
+        </div>
+    <div class="timeline-item">
+          <div class="timeline-year">清代<br>
+        光绪29年</div>
+          <h3>持续进贡</h3>
+          <p>汉源花椒持续进贡长达1097年，创造了中国历史上进贡时间最长的纪录。直至1903年，汉源花椒一直是皇室御用调料。</p>
+        </div>
+    <div class="timeline-item">
+          <div class="timeline-year">现代</div>
+          <h3>品牌振兴</h3>
+          <p>荣获国家地理标志产品认证，品牌价值突破60亿元，成为当地重要的经济支柱。汉源花椒产业实现了传统与现代的完美结合。</p>
+        </div>
+  </div>
+      
+      <!-- 历史资料部分 - 两行两列 -->
+      <div class="historical-section">
+    <h2 class="section-title">历史资料</h2>
+    <p style="text-align: center; margin-bottom: 30px; color: #666;">汉源花椒作为贡品的历史有丰富的文献记载，证明了其悠久的历史和卓越的品质。</p>
+    <div class="historical-docs">
+          <div class="doc-item">
+        <div class="doc-icon"><img src="首页图片/元和郡县图志.jpg" width="400" height="366"></div>
+        <h4>《元和郡县图志》</h4>
+        <p>唐代地理志书，记载了汉源花椒被列为贡品的历史，是汉源花椒贡品历史的最早文献记载。</p>
+      </div>
+          <div class="doc-item">
+        <div class="doc-icon"><img src="首页图片/元丰九域志.jpg" width="300" height="444"></div>
+        <h4>《元豐九域志》</h4>
+        <p>宋代地理总志，详细记录了汉源花椒的产地、特性和进贡制度。</p>
+      </div>
+          <div class="doc-item">
+        <div class="doc-icon"><img src="首页图片/免贡碑.jpeg" width="300" height="453"></div>
+        <h4>免贡碑</h4>
+        <p>清代实物证据，记录了汉源花椒停止进贡的历史，是研究汉源花椒历史的重要文物。</p>
+      </div>
+          <div class="doc-item">
+        <div class="doc-icon"><img src="首页图片/汉源县志.jpg" width="300" height="385"></div>
+        <h4>地方县志</h4>
+        <p>汉源地方志中详细记载了花椒种植、采摘和进贡的全过程，是研究花椒文化的重要资料。</p>
+      </div>
+        </div>
+  </div>
+      <h2 class="section-title">文化价值</h2>
+      <div class="culture-grid">
+    <div class="culture-card"> <img src="首页图片/2.png" alt="贡品文化图标">
+          <h3>贡品文化</h3>
+          <p>千年进贡历史，见证了中华饮食文化的发展与传承。汉源花椒作为皇室贡品，代表着中国调味品的最高品质标准。</p>
+        </div>
+    <div class="culture-card"> <img src="首页图片/6.png" alt="农耕文化图标">
+          <h3>农耕文化</h3>
+          <p>传统种植技艺与现代科技相结合，保持独特风味。汉源椒农世代传承的种植智慧，确保了花椒的品质与特色。</p>
+        </div>
+  </div>
+      <div class="geography-section">
+    <h2 class="section-title">地理环境</h2>
+    <div class="geography-content">
+          <div class="geography-text">
+        <p>汉源花椒所具有的独特品质和其地理环境之间有着密切的关系。汉源县位于四川省雅安市，地处北纬29°-30°之间，海拔在1000-2000米之间。这里独特的"清风、雅雨、建昌月"气候条件，为汉源花椒的生长提供了理想环境。</p>
+        <p>大相岭走向为西北至东南，一侧常年云雾缭绕，一侧晴空朗照。印度洋干热气流顺着大渡河河谷向北流动，让汉源的天空变得非常清澈。</p>
+        <p>汉源花椒的感官特征表现为色泽丹红、粒大油重、芳香浓郁和醇麻爽口。清溪镇牛市坡属于汉源花椒的中心产区，该区域的花椒挥发性芳香油含量达到8%，超出普通品种很多。清溪镇岩槽头有一株树龄一百五十余年的古花椒树，至今每年可以产出十多公斤麻香浓郁且品质卓越的花椒。</p>
+      </div>
+          <div class="geography-image"> <img src="首页图片/地理环境.jpg" width="500" height="355"> </div>
+        </div>
+  </div>
+      <h2 class="section-title">荣誉认证</h2>
+      <div class="honor-badges">
+    <div class="honor-badge" onclick="openModal('国家地理标志产品认证', '首页图片/地理标志.jpeg')"> <img src="首页图片/地理标志.jpeg" width="1080" height="616">
+          <p>国家地理标志保护产品</p>
+        </div>
+    <div class="honor-badge" onclick="openModal('中国花椒之乡', '首页图片/花椒之乡.jpeg')"> <img src="首页图片/花椒之乡.jpeg" width="1080" height="780">
+          <p>中国花椒之乡</p>
+        </div>
+  </div>
+    </section>
+
+<!-- 图片放大模态框 -->
+<div id="imageModal" class="modal"> <span class="close" onclick="closeModal()">&times;</span> <img class="modal-content" id="modalImage">
+      <div id="modalCaption" class="modal-caption"></div>
+    </div>
+<footer>
+      <p>&copy; 2026 汉源花椒文化传播</p>
+    </footer>
+<script>
+        // 图片放大功能
+        function openModal(title, imageSrc) {
+            document.getElementById('imageModal').style.display = "block";
+            document.getElementById('modalImage').src = imageSrc;
+            document.getElementById('modalCaption').innerHTML = title;
+        }
+        
+        function closeModal() {
+            document.getElementById('imageModal').style.display = "none";
+        }
+        
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+        
+        // ESC键关闭模态框
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
+

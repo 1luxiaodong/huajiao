@@ -1,0 +1,524 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality Comparison - 椒香汉源</title>
+    <style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+body {
+	font-family: "Microsoft YaHei", sans-serif;
+	line-height: 1.6;
+	color: #333;
+	padding-top: 70px;
+	background-color: #f9f9f9;
+}
+.navbar {
+	background: #8B0000;
+	padding: 15px 0;
+	position: fixed;
+	width: 100%;
+	top: 0;
+	z-index: 1000;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.nav-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 20px;
+}
+.logo {
+	color: white;
+	font-size: 24px;
+	font-weight: bold;
+	display: flex;
+	align-items: center;
+}
+.logo img {
+	height: 40px;
+	margin-right: 10px;
+}
+.nav-menu {
+	display: flex;
+	list-style: none;
+}
+.nav-menu li {
+	margin-left: 20px;
+}
+.nav-menu li a {
+	color: white;
+	text-decoration: none;
+	padding: 8px 16px;
+	border-radius: 4px;
+	transition: background 0.3s;
+}
+.nav-menu li a:hover {
+	background: rgba(255,255,255,0.2);
+}
+.nav-menu li a.active {
+	background: rgba(255,255,255,0.2);
+}
+.breadcrumb {
+	max-width: 1200px;
+	margin: 0 auto 20px;
+	padding: 0 20px;
+	font-size: 14px;
+	color: #666;
+}
+.breadcrumb a {
+	color: #8B0000;
+	text-decoration: none;
+}
+.page-header {
+	background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('首页图片/quality-banner.jpg');
+	background-size: cover;
+	background-position: center;
+	height: 200px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	text-align: center;
+	margin-bottom: 40px;
+}
+.page-header h1 {
+	font-size: 36px;
+	text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+	padding: 0 20px;
+}
+.page-header p {
+	font-size: 18px;
+	max-width: 600px;
+	margin: 15px auto 0;
+	text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+.content-section {
+	padding: 20px 20px 60px;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+.section-title {
+	text-align: center;
+	font-size: 32px;
+	color: #8B0000;
+	margin-bottom: 40px;
+	position: relative;
+}
+.section-title:after {
+	content: '';
+	display: block;
+	width: 80px;
+	height: 3px;
+	background: #8B0000;
+	margin: 15px auto;
+}
+.intro-section {
+	background: white;
+	padding: 40px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	margin-bottom: 50px;
+	text-align: center;
+}
+.intro-section p {
+	font-size: 18px;
+	line-height: 1.8;
+	color: #666;
+	max-width: 800px;
+	margin: 0 auto;
+}
+/* 品质标识 */
+.quality-badge {
+	display: inline-block;
+	background: #8B0000;
+	color: white;
+	padding: 8px 20px;
+	border-radius: 20px;
+	font-size: 16px;
+	margin-bottom: 20px;
+	font-weight: bold;
+}
+/* 品种对比 */
+.variety-comparison {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 30px;
+	margin-bottom: 50px;
+}
+.variety-item {
+	background: white;
+	border-radius: 10px;
+	overflow: hidden;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	transition: transform 0.3s;
+}
+.variety-item:hover {
+	transform: translateY(-5px);
+}
+.variety-image {
+	height: 200px;
+	overflow: hidden;
+	background: #f0f0f0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.variety-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.variety-content {
+	padding: 25px;
+}
+.variety-name {
+	display: inline-block;
+	color: #8B0000;
+	font-size: 22px;
+	font-weight: bold;
+	margin-bottom: 15px;
+	border-bottom: 2px solid #8B0000;
+	padding-bottom: 5px;
+}
+.variety-content p {
+	color: #666;
+	line-height: 1.6;
+	margin-bottom: 15px;
+}
+.variety-features {
+	margin-top: 15px;
+}
+.variety-features li {
+	margin-bottom: 8px;
+	color: #666;
+	position: relative;
+	padding-left: 20px;
+}
+.variety-features li:before {
+	content: "•";
+	color: #8B0000;
+	position: absolute;
+	left: 0;
+	font-weight: bold;
+}
+/* 参数对比 */
+.parameter-section {
+	background: white;
+	padding: 40px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	margin-bottom: 50px;
+}
+.parameter-content {
+	display: flex;
+	gap: 40px;
+	align-items: flex-start;
+}
+.parameter-text {
+	flex: 1;
+}
+.parameter-chart {
+	flex: 1;
+	text-align: center;
+}
+.parameter-chart img {
+	max-width: 100%;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+/* 成分分析 */
+.component-section {
+	background: white;
+	padding: 40px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	margin-bottom: 50px;
+}
+.component-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 30px;
+	margin-top: 30px;
+}
+.component-item {
+	text-align: center;
+	padding: 20px;
+	border-radius: 10px;
+	background: #f9f9f9;
+	transition: transform 0.3s;
+}
+.component-item:hover {
+	transform: translateY(-5px);
+}
+.component-icon {
+	width: 80px;
+	height: 80px;
+	margin: 0 auto 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.component-icon img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+.component-item h4 {
+	color: #8B0000;
+	margin-bottom: 10px;
+}
+.component-item p {
+	color: #666;
+}
+/* 感官评价 */
+.sensory-section {
+	background: white;
+	padding: 40px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	margin-bottom: 50px;
+}
+.sensory-content {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 30px;
+	margin-top: 30px;
+}
+.sensory-item {
+	padding: 20px;
+	border-radius: 10px;
+	background: #f9f9f9;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+.sensory-icon {
+	width: 80px;
+	height: 80px;
+	margin: 0 auto 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.sensory-icon img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+.sensory-item h4 {
+	color: #8B0000;
+	margin-bottom: 10px;
+}
+.sensory-item p {
+	color: #666;
+}
+.back-link {
+	display: inline-block;
+	background: #8B0000;
+	color: white;
+	padding: 10px 20px;
+	border-radius: 5px;
+	text-decoration: none;
+	margin-top: 30px;
+	transition: background 0.3s;
+	font-weight: bold;
+}
+.back-link:hover {
+	background: #A52A2A;
+}
+footer {
+	background: #333;
+	color: white;
+	text-align: center;
+	padding: 30px 20px;
+	margin-top: 60px;
+}
+ @media (max-width: 768px) {
+.nav-container {
+	flex-direction: column;
+}
+.nav-menu {
+	margin-top: 15px;
+}
+.nav-menu li {
+	margin-left: 10px;
+	margin-right: 10px;
+}
+.page-header {
+	height: 250px;
+}
+.page-header h1 {
+	font-size: 28px;
+}
+.parameter-content {
+	flex-direction: column;
+}
+.variety-comparison,  .component-grid,  .sensory-content {
+	grid-template-columns: 1fr;
+}
+.intro-section {
+	padding: 30px 20px;
+}
+}
+</style>
+    </head>
+    <body>
+<nav class="navbar">
+      <div class="nav-container">
+    <div class="logo"> <img src="首页图片/1.png" alt="汉源花椒Logo"> 椒香汉源 </div>
+    <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="2-pepper-culture.html">Pepper Culture</a></li>
+          <li><a href="7-pepper-cuisine.html">Pepper Cuisine</a></li>
+          <li><a href="17-selected-products.html">Selected Products</a></li>
+        </ul>
+  </div>
+    </nav>
+<section class="page-header">
+      <div>
+    <h1>Quality Comparison</h1>
+  </div>
+    </section>
+<section class="content-section">
+      <div class="intro-section">
+    <p>汉源花椒之所以能够成为千年贡品，其卓越品质体现在多个方面。从外观、香气到麻度、成分，汉源花椒都展现出与众不同的特质。本页将从多个维度对比分析汉源花椒与其他地区花椒的差异，揭示其品质优势。</p>
+  </div>
+      <h2 class="section-title">品种对比</h2>
+      <div class="variety-comparison">
+    <div class="variety-item">
+          <div class="variety-image"> <img src="首页图片/品质对比/1.png" alt="图片"> </div>
+          <div class="variety-content">
+        <div class="variety-name">汉源贡椒</div>
+        <p>产自四川汉源清溪镇，拥有1200多年贡品历史，被誉为"花椒之王"。</p>
+        <ul class="variety-features">
+              <li>色泽丹红，粒大饱满</li>
+              <li>芳香浓郁，麻味纯正</li>
+              <li>油胞丰富，含油量高</li>
+              <li>回味悠长，无苦涩味</li>
+            </ul>
+      </div>
+        </div>
+    <div class="variety-item">
+          <div class="variety-image"> <img src="首页图片/品质对比/2.png" alt="图片"> </div>
+          <div class="variety-content">
+        <div class="variety-name">茂汶花椒</div>
+        <p>产自四川茂县，品质优良，是川菜常用花椒品种之一。</p>
+        <ul class="variety-features">
+              <li>色泽红褐，颗粒中等</li>
+              <li>香气浓郁，麻度适中</li>
+              <li>油胞较丰富</li>
+              <li>略带苦涩味</li>
+            </ul>
+      </div>
+        </div>
+    <div class="variety-item">
+          <div class="variety-image"> <img src="首页图片/品质对比/3.png" alt="图片"> </div>
+          <div class="variety-content">
+        <div class="variety-name">韩城大红袍</div>
+        <p>产自陕西韩城，北方花椒代表品种，品质上乘。</p>
+        <ul class="variety-features">
+              <li>色泽鲜红，颗粒较大</li>
+              <li>香气清新，麻度较轻</li>
+              <li>油胞适中</li>
+              <li>风味较单一</li>
+            </ul>
+      </div>
+        </div>
+    <div class="variety-item">
+          <div class="variety-image"> <img src="首页图片/品质对比/4.png" alt="图片"> </div>
+          <div class="variety-content">
+        <div class="variety-name">其他产地花椒</div>
+        <p>来自不同产地的普通花椒，品质参差不齐，主要用于日常调味。</p>
+        <ul class="variety-features">
+              <li>色泽暗淡，颗粒不均</li>
+              <li>香气淡薄，麻度不足</li>
+              <li>油胞稀疏</li>
+              <li>常有苦涩味</li>
+            </ul>
+      </div>
+        </div>
+  </div>
+      <div class="parameter-section">
+    <h2 class="section-title">品质参数对比</h2>
+    <div class="parameter-content">
+          <div class="parameter-text">
+        <p>汉源花椒在多项关键品质参数上均优于其他品种，这解释了为何它能成为千年贡品。</p>
+        <ul style="margin-top: 15px; padding-left: 20px; color: #666;">
+              <li style="margin-bottom: 10px;"><strong>外观色泽：</strong>汉源花椒色泽丹红油亮，而其他花椒多为红褐色或暗红色</li>
+              <li style="margin-bottom: 10px;"><strong>颗粒大小：</strong>汉源花椒粒大饱满，平均直径比其他品种大15-20%</li>
+              <li style="margin-bottom: 10px;"><strong>香气浓郁度：</strong>汉源花椒芳香物质含量高，香气更加浓郁持久</li>
+              <li style="margin-bottom: 10px;"><strong>麻度强度：</strong>汉源花椒麻味纯正，麻度适中且回味悠长</li>
+              <li style="margin-bottom: 10px;"><strong>含油量：</strong>汉源花椒精油含量高达7-9%，远高于其他品种的4-6%</li>
+              <li style="margin-bottom: 10px;"><strong>回味品质：</strong>汉源花椒无苦涩味，麻香持久，层次丰富</li>
+            </ul>
+      </div>
+          <div class="parameter-chart"> <img src="首页图片/品质对比/5.png" alt="图片"> </div>
+        </div>
+  </div>
+      <div class="component-section">
+    <h2 class="section-title">关键成分分析</h2>
+    <div class="component-grid">
+          <div class="component-item">
+        <div class="component-icon"> <img src="首页图片/品质对比/6.png" alt="图片"> </div>
+        <h4>花椒精油</h4>
+        <p>汉源花椒精油含量高达7-9%，远高于其他品种的4-6%，这是其香气浓郁的主要原因。</p>
+      </div>
+          <div class="component-item">
+        <div class="component-icon"> <img src="首页图片/品质对比/7.png" alt="图片"> </div>
+        <h4>麻味物质</h4>
+        <p>汉源花椒含有更高浓度的羟基-α-山椒素，这是产生纯正麻味的关键成分。</p>
+      </div>
+          <div class="component-item">
+        <div class="component-icon"> <img src="首页图片/品质对比/8.png" alt="图片"> </div>
+        <h4>香气成分</h4>
+        <p>汉源花椒含有丰富的柠檬烯、芳樟醇等香气物质，构成了其独特的芳香特征。</p>
+      </div>
+          <div class="component-item">
+        <div class="component-icon"> <img src="首页图片/品质对比/9.png" alt="图片"> </div>
+        <h4>营养成分</h4>
+        <p>汉源花椒富含维生素、矿物质和抗氧化物质，营养价值高于其他品种。</p>
+      </div>
+        </div>
+  </div>
+      <div class="sensory-section">
+    <h2 class="section-title">感官评价</h2>
+    <div class="sensory-content">
+          <div class="sensory-item">
+        <div class="sensory-icon"> <img src="首页图片/品质对比/10.png" alt="图片"> </div>
+        <h4>外观评价</h4>
+        <p>汉源花椒色泽丹红油亮，粒大饱满，油胞密集，外观明显优于其他品种。</p>
+      </div>
+          <div class="sensory-item">
+        <div class="sensory-icon"> <img src="首页图片/品质对比/11.png" alt="图片"> </div>
+        <h4>香气评价</h4>
+        <p>汉源花椒香气浓郁持久，层次丰富，无杂味，远胜于其他花椒的单一香气。</p>
+      </div>
+          <div class="sensory-item">
+        <div class="sensory-icon"> <img src="首页图片/品质对比/6 (2).png" alt="图片"> </div>
+        <h4>麻度评价</h4>
+        <p>汉源花椒麻味纯正，醇麻爽口，麻度适中且持久，无刺激性苦涩味。</p>
+      </div>
+          <div class="sensory-item">
+        <div class="sensory-icon"> <img src="首页图片/品质对比/6 (1).png" alt="图片"> </div>
+        <h4>综合评分</h4>
+        <p>在专业感官评价中，汉源花椒综合评分高达95分，远高于其他品种的70-80分。</p>
+      </div>
+        </div>
+  </div>
+      <div style="text-align: center;"> <a href="2-pepper-culture.html" class="back-link">Back to Pepper Culture</a> </div>
+    </section>
+<footer>
+      <p>&copy; 2025 汉源花椒文化传播</p>
+    </footer>
+</body>
+</html>
+
+

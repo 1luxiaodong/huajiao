@@ -1,0 +1,311 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Development - 椒香汉源</title>
+    <style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+body {
+	font-family: "Microsoft YaHei", sans-serif;
+	line-height: 1.6;
+	color: #333;
+	padding-top: 70px;
+	background-color: #f9f9f9;
+}
+.navbar {
+	background: #8B0000;
+	padding: 15px 0;
+	position: fixed;
+	width: 100%;
+	top: 0;
+	z-index: 1000;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.nav-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 20px;
+}
+.logo {
+	color: white;
+	font-size: 24px;
+	font-weight: bold;
+	display: flex;
+	align-items: center;
+}
+.logo img {
+	height: 40px;
+	margin-right: 10px;
+}
+.nav-menu {
+	display: flex;
+	list-style: none;
+}
+.nav-menu li {
+	margin-left: 20px;
+}
+.nav-menu li a {
+	color: white;
+	text-decoration: none;
+	padding: 8px 16px;
+	border-radius: 4px;
+	transition: background 0.3s;
+}
+.nav-menu li a:hover {
+	background: rgba(255,255,255,0.2);
+}
+.nav-menu li a.active {
+	background: rgba(255,255,255,0.2);
+}
+.breadcrumb {
+	max-width: 1200px;
+	margin: 0 auto 20px;
+	padding: 0 20px;
+	font-size: 14px;
+	color: #666;
+}
+.breadcrumb a {
+	color: #8B0000;
+	text-decoration: none;
+}
+.page-header {
+	background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('首页图片/modern-banner.jpg');
+	background-size: cover;
+	background-position: center;
+	height: 180px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	text-align: center;
+	margin-bottom: 40px;
+}
+.page-header h1 {
+	font-size: 36px;
+	text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+	padding: 0 20px;
+}
+.content-section {
+	padding: 20px 20px 60px;
+	max-width: 1200px;
+	margin: 0 auto;
+}
+.section-title {
+	text-align: center;
+	font-size: 32px;
+	color: #8B0000;
+	margin-bottom: 40px;
+	position: relative;
+}
+.section-title:after {
+	content: '';
+	display: block;
+	width: 80px;
+	height: 3px;
+	background: #8B0000;
+	margin: 15px auto;
+}
+.intro-section {
+	background: white;
+	padding: 40px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	margin-bottom: 50px;
+	text-align: center;
+}
+.intro-section p {
+	font-size: 18px;
+	line-height: 1.8;
+	color: #666;
+	max-width: 800px;
+	margin: 0 auto;
+}
+/* 发展领域 */
+.development-areas {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 30px;
+	margin-bottom: 50px;
+}
+.development-item {
+	background: white;
+	border-radius: 10px;
+	overflow: hidden;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	transition: transform 0.3s;
+}
+.development-item:hover {
+	transform: translateY(-5px);
+}
+.development-image {
+	height: 200px;
+	overflow: hidden;
+	background: #f0f0f0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.development-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.development-content {
+	padding: 25px;
+}
+.development-name {
+	display: inline-block;
+	color: #8B0000;
+	font-size: 22px;
+	font-weight: bold;
+	margin-bottom: 15px;
+	border-bottom: 2px solid #8B0000;
+	padding-bottom: 5px;
+}
+.development-content p {
+	color: #666;
+	line-height: 1.6;
+	margin-bottom: 15px;
+}
+/* 产业数据 */
+.industry-data {
+	background: white;
+	padding: 40px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	margin-bottom: 50px;
+}
+.data-content {
+	display: flex;
+	gap: 40px;
+	align-items: flex-start;
+}
+.data-text {
+	flex: 1;
+}
+.data-chart {
+	flex: 1;
+	text-align: center;
+}
+.data-chart img {
+	max-width: 100%;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.back-link {
+	display: inline-block;
+	background: #8B0000;
+	color: white;
+	padding: 10px 20px;
+	border-radius: 5px;
+	text-decoration: none;
+	margin-top: 30px;
+	transition: background 0.3s;
+	font-weight: bold;
+}
+.back-link:hover {
+	background: #A52A2A;
+}
+footer {
+	background: #333;
+	color: white;
+	text-align: center;
+	padding: 30px 20px;
+	margin-top: 60px;
+}
+ @media (max-width: 768px) {
+.nav-container {
+	flex-direction: column;
+}
+.nav-menu {
+	margin-top: 15px;
+}
+.nav-menu li {
+	margin-left: 10px;
+	margin-right: 10px;
+}
+.page-header {
+	height: 150px;
+}
+.page-header h1 {
+	font-size: 28px;
+}
+.data-content {
+	flex-direction: column;
+}
+.development-areas {
+	grid-template-columns: 1fr;
+}
+.intro-section {
+	padding: 30px 20px;
+}
+}
+</style>
+    </head>
+    <body>
+<nav class="navbar">
+      <div class="nav-container">
+    <div class="logo"> <img src="首页图片/1.png" alt="汉源花椒Logo"> 椒香汉源 </div>
+    <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="2-pepper-culture.html">Pepper Culture</a></li>
+          <li><a href="7-pepper-cuisine.html">Pepper Cuisine</a></li>
+          <li><a href="17-selected-products.html">Selected Products</a></li>
+        </ul>
+  </div>
+    </nav>
+<section class="page-header">
+  <h1>Modern Development</h1>
+    </section>
+<section class="content-section">
+      <div class="intro-section">
+    <p>在保持传统品质的同时，汉源花椒产业积极拥抱现代化发展，通过科技创新、品牌建设和市场拓展，实现了从传统农产品到现代特色产业的华丽转型，为千年贡椒注入了新的活力。</p>
+  </div>
+      <h2 class="section-title">发展领域</h2>
+      <div class="development-areas">
+    <div class="development-item">
+          <div class="development-image"> <img src="首页图片/现代发展/1 (4).png" alt="图片"> </div>
+          <div class="development-content">
+        <div class="development-name">科技种植</div>
+        <p>引入现代农业技术，建立标准化种植基地，采用智能灌溉、精准施肥等技术，提高花椒产量和品质，同时减少对环境的影响。</p>
+      </div>
+        </div>
+    <div class="development-item">
+          <div class="development-image"> <img src="首页图片/现代发展/1 (2).png" alt="图片"> </div>
+          <div class="development-content">
+        <div class="development-name">精深加工</div>
+        <p>发展花椒精深加工产业链，生产花椒油、花椒粉、花椒酱等多样化产品，提高产品附加值，满足不同消费需求。</p>
+      </div>
+        </div>
+    <div class="development-item">
+          <div class="development-image"> <img src="首页图片/现代发展/1 (1).png" alt="图片"> </div>
+          <div class="development-content">
+        <div class="development-name">品牌建设</div>
+        <p>强化"汉源花椒"地理标志品牌，通过统一包装、品质标准和营销推广，提升品牌知名度和市场竞争力。</p>
+      </div>
+        </div>
+    <div class="development-item">
+          <div class="development-image"> <img src="首页图片/现代发展/1 (3).png" alt="图片"> </div>
+          <div class="development-content">
+        <div class="development-name">电商营销</div>
+        <p>积极拓展线上销售渠道，通过电商平台、直播带货等方式，让汉源花椒走向全国乃至全球市场。</p>
+      </div>
+        </div>
+  </div>
+      <div style="text-align: center;"> <a href="2-pepper-culture.html" class="back-link">Back to Pepper Culture</a> </div>
+    </section>
+<footer>
+      <p>&copy; 2025 汉源花椒文化传播</p>
+    </footer>
+</body>
+</html>
+
+
